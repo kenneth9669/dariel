@@ -10,13 +10,13 @@ import {
   PRIMARY_NAV_ITEMS,
 } from "@/components/layout/nav-config";
 import { Badge } from "@/components/ui/badge";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import {
   CloseIcon,
   LogOutIcon,
   MenuIcon,
   SettingsIcon,
   ShieldCheckIcon,
-  VapeLogoIcon,
 } from "@/components/ui/icons";
 
 export interface AppShellProps {
@@ -56,26 +56,9 @@ export function AppShell({
           <div className="flex h-13.5 items-center justify-between px-3.5">
             <Link
               href="/"
-              className="group flex min-w-0 items-center gap-2.5 focus:outline-none"
+              className="group flex min-w-0 items-center focus:outline-none"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-slate-950 text-emerald-400 shadow-[0_0_12px_-2px_rgba(16,185,129,0.35)] ring-1 ring-emerald-500/15 transition-all group-hover:border-emerald-400/60 group-hover:shadow-[0_0_14px_-1px_rgba(16,185,129,0.45)]">
-                <VapeLogoIcon className="h-4.5 w-4.5" />
-              </span>
-              <div className="min-w-0 leading-none">
-                <p className="truncate text-[13.5px] font-extrabold tracking-[0.04em]">
-                  {businessName.toUpperCase() === "VAPESTOCK" ? (
-                    <>
-                      <span className="text-white">VAPE</span>
-                      <span className="text-emerald-400">STOCK</span>
-                    </>
-                  ) : (
-                    <span className="text-white">{businessName}</span>
-                  )}
-                </p>
-                <p className="mt-1 truncate text-[9.5px] font-medium tracking-[0.14em] text-slate-400 uppercase">
-                  Management Console
-                </p>
-              </div>
+              <BrandLogo businessName={businessName} />
             </Link>
           </div>
           <div
@@ -197,25 +180,8 @@ export function AppShell({
       {/* Compact Mobile Top Header */}
       <header className="sticky top-0 z-20 bg-slate-900/95 backdrop-blur-xs lg:hidden dark:bg-slate-950/95">
         <div className="flex h-12 items-center justify-between px-3.5">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-slate-950 text-emerald-400 shadow-[0_0_10px_-2px_rgba(16,185,129,0.35)] ring-1 ring-emerald-500/15">
-              <VapeLogoIcon className="h-4 w-4" />
-            </span>
-            <div className="min-w-0 leading-none">
-              <p className="truncate text-[13px] font-extrabold tracking-[0.04em]">
-                {businessName.toUpperCase() === "VAPESTOCK" ? (
-                  <>
-                    <span className="text-white">VAPE</span>
-                    <span className="text-emerald-400">STOCK</span>
-                  </>
-                ) : (
-                  <span className="text-white">{businessName}</span>
-                )}
-              </p>
-              <p className="mt-0.5 truncate text-[8.5px] font-medium tracking-[0.14em] text-slate-400 uppercase">
-                Management Console
-              </p>
-            </div>
+          <Link href="/" className="flex min-w-0 items-center">
+            <BrandLogo businessName={businessName} size="sm" />
           </Link>
 
           <button

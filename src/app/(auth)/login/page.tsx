@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Card } from "@/components/ui/card";
 import { ShieldCheckIcon } from "@/components/ui/icons";
 import { getSupabaseEnvStatus } from "@/lib/env";
@@ -48,21 +49,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-sm space-y-4">
         <Card className="overflow-hidden">
-          <div className="border-b border-slate-100 bg-slate-50/70 px-5 py-4 dark:border-slate-800/80 dark:bg-slate-950/40">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-xs font-extrabold tracking-wider text-white dark:bg-emerald-500 dark:text-slate-950">
-                  VS
-                </span>
-                <div>
-                  <h1 className="text-sm font-bold tracking-tight">
-                    VAPESTOCK
-                  </h1>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Inventory &amp; Financial Console
-                  </p>
-                </div>
-              </div>
+          <div className="bg-slate-900 dark:bg-slate-950/90">
+            <div className="flex items-center justify-between gap-2 px-5 py-4">
+              <BrandLogo />
 
               <Badge
                 variant={envStatus.isConfigured ? "success" : "warning"}
@@ -71,6 +60,10 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                 {envStatus.isConfigured ? "Ready" : "Setup"}
               </Badge>
             </div>
+            <div
+              aria-hidden="true"
+              className="h-px w-full bg-gradient-to-r from-emerald-500/70 via-emerald-400/35 to-transparent"
+            />
           </div>
 
           <div className="space-y-4 p-5">
