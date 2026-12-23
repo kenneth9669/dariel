@@ -9,19 +9,19 @@ const THEME_EVENT = "vapestock-theme-change";
 
 function getClientTheme(): AppTheme {
   if (typeof window === "undefined") {
-    return "light";
+    return "dark";
   }
   try {
-    return window.localStorage.getItem(THEME_STORAGE_KEY) === "dark"
-      ? "dark"
-      : "light";
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === "light"
+      ? "light"
+      : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 
 function getServerTheme(): AppTheme {
-  return "light";
+  return "dark";
 }
 
 function subscribeTheme(callback: () => void): () => void {

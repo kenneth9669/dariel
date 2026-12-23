@@ -39,7 +39,7 @@ export default async function SettingsFoundationPage() {
             <div>
               <h2 className="text-sm font-bold tracking-tight">Appearance</h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Light theme is used by default on every device. Your choice is
+                Dark theme is used by default on every device. Your choice is
                 saved locally in this browser.
               </p>
             </div>
