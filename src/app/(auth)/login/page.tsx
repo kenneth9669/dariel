@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
 import { Alert } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Card } from "@/components/ui/card";
 import { ShieldCheckIcon } from "@/components/ui/icons";
@@ -52,13 +51,6 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <div className="bg-slate-900 dark:bg-slate-950/90">
             <div className="flex items-center justify-between gap-2 px-5 py-4">
               <BrandLogo />
-
-              <Badge
-                variant={envStatus.isConfigured ? "success" : "warning"}
-                dot
-              >
-                {envStatus.isConfigured ? "Ready" : "Setup"}
-              </Badge>
             </div>
             <div
               aria-hidden="true"
