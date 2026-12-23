@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    @apply bg-slate-100/70 text-slate-900 antialiased selection:bg-emerald-500/20 dark:bg-slate-950 dark:text-slate-100;
+  }
+}
+
+@layer utilities {
+  .bento-surface {
+    @apply rounded-xl border border-slate-200/90 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:border-slate-800/90 dark:bg-slate-900 dark:shadow-none;
+  }
+
+  .bento-inset {
+    @apply rounded-lg border border-slate-200/70 bg-slate-50/80 dark:border-slate-800/80 dark:bg-slate-950/60;
+  }
+}
