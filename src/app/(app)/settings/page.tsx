@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { signOutAction } from "@/actions/auth";
+import { ThemeToggle } from "@/components/settings/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -32,6 +33,20 @@ export default async function SettingsFoundationPage() {
 
       {/* Asymmetric Bento Settings Grid */}
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+        {/* Compact Appearance Toggle Strip (12 cols) */}
+        <Card className="lg:col-span-12">
+          <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-sm font-bold tracking-tight">Appearance</h2>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Light theme is used by default on every device. Your choice is
+                saved locally in this browser.
+              </p>
+            </div>
+            <ThemeToggle />
+          </CardContent>
+        </Card>
+
         {/* Administrator Session Tile (5 cols) */}
         <Card className="lg:col-span-5">
           <CardHeader>
